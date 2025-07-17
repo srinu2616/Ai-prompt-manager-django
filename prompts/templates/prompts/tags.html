@@ -1,0 +1,32 @@
+{% extends 'prompts/base.html' %}
+
+{% block content %}
+            <!-- Tags Section -->
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h1 class="fs-2 mb-1">Tags 🔖</h1>
+                    <p class="lead">Manage and explore your prompt tags</p>
+                </div>
+                <div>
+                    <a href="{% url 'create_tag' %}" class="btn btn-outline-primary me-2">
+                    <i class="bi bi-plus-circle me-1"></i> Add Tag
+                    </a>
+                </div>
+            </div>
+
+            <div class="tags-grid">
+                {% for tag in tags %}
+                <div class="tag-card" onclick="filterByTag('{{tag.name}}')">
+                    <div class="tag-info">
+                        <h6 class="tag-name">{{tag.name}}</h6>
+                        <p class="prompt-count">{{tag.prompt_count}}</p>
+                    </div>
+                    <a href="{% url 'delete_tag' tag.id %}" class="delete-btn" onclick="event.stopPropagation(); deleteTag('javascript')" title="Delete tag">
+                        <i class="bi bi-trash"></i>
+                    </a>
+                </div>
+                {% empty %}
+                    <p>No tags found.</p>
+                {% endfor %}
+            </div>  
+{% endblock %}

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body {
+            font-family: 'Helvetica', sans-serif;
+            margin: 20px;
+            color: #333;
+        }
+        h1 {
+            background-color: #003366;
+            color: white;
+            padding: 10px;
+            text-align: center;
+        }
+        h2 {
+            color: #003366;
+            border-bottom: 2px solid #003366;
+            padding-bottom: 5px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            table-layout: fixed;
+            word-wrap: break-word;
+        }
+        th, td {
+            border: 1px solid #999;
+            padding: 8px;
+            vertical-align: top;
+            word-break: break-word;
+        }
+        th {
+            background-color: #f0f0f0;
+            color: #333;
+        }
+        ul {
+            margin-left: 20px;
+        }
+        .favorite {
+            color: #c0392b;
+            font-weight: bold;
+        }
+        .header {
+            background-color: #f0f8ff;
+            padding: 8px;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>AI Prompt Manager — Data Export</h1>
+
+    <h2>&#x270F; Prompts</h2>
+    <table>
+        <thead>
+            <tr>
+                <th style="width: 20%;">Title</th>
+                <th style="width: 35%;">Description</th>
+                <th style="width: 15%;">Category</th>
+                <th style="width: 20%;">Tags</th>
+                <th style="width: 10%;">Favorite</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for prompt in prompts %}
+            <tr>
+                <td>{{ prompt.title }}</td>
+                <td>{{ prompt.description }}</td>
+                <td>
+                    {% if prompt.category %}
+                        {{ prompt.category.name }}
+                    {% else %}
+                        None
+                    {% endif %}
+                </td>
+                <td>
+                    {% if prompt.tags.all %}
+                        {% for tag in prompt.tags.all %}
+                            {{ tag.name }}{% if not forloop.last %}, {% endif %}
+                        {% endfor %}
+                    {% else %}
+                        None
+                    {% endif %}
+                </td>
+                <td>{% if prompt.favorite %}&#x2764;{% else %}—{% endif %}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <h2>&#x1F4C4; Categories</h2>
+    <ul>
+        {% for category in categories %}
+            <li><b>{{ category.name }}</b></li>
+        {% endfor %}
+    </ul>
+
+    <h2>&#x2699; Tags</h2>
+    <ul>
+        {% for tag in tags %}
+            <li><b>{{ tag.name }}</b></li>
+        {% endfor %}
+    </ul>
+
+    <h2>&#x2764; Favorite Prompts</h2>
+    <ul>
+        {% for prompt in favorites %}
+            <li class="favorite">{{ prompt.title }}</li>
+        {% endfor %}
+    </ul>
+
+</body>
+</html>

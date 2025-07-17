@@ -1,0 +1,50 @@
+<nav class="sidebar" id="sidebar">
+    <ul class="sidebar-nav">
+        <li><a href="{% url 'dashboard' %}" class="{% if request.path == '/dashboard/' %}active{% endif %}">
+            <i class="bi bi-speedometer2"></i>
+            Dashboard
+        </a></li>
+        <li><a href="{% url 'my_prompts' %}" class="{% if request.path == '/prompts/' %}active{% endif %}">
+            <i class="bi bi-chat-square-text"></i>
+            My Prompts
+        </a></li>
+        <li><a href="{% url 'categories' %}" class="{% if request.path == '/categories/' %}active{% endif %}">
+            <i class="bi bi-tags"></i>
+            Categories
+        </a></li>
+        <li><a href="{% url 'tags' %}" class="{% if request.path == '/tags/' %}active{% endif %}">
+            <i class="bi bi-bookmark"></i>
+            Tags
+        </a></li>
+        <li><a href="{% url 'favorites' %}" class="{% if request.path == '/favorites/' %}active{% endif %}">
+            <i class="bi bi-heart"></i>
+            Favorites
+        </a></li>
+        <!-- <li><a href="{% url 'analytics' %}" class="{% if request.path == '/analytics/' %}active{% endif %}">
+            <i class="bi bi-graph-up"></i>
+            Analytics
+        </a></li> -->
+        <li><a href="{% url 'export_pdf' %}">
+            <i class="bi bi-download"></i>
+            Export Data
+        </a></li>
+    </ul>
+</nav>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

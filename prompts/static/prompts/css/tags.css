@@ -1,0 +1,106 @@
+.tag-card {
+            background: white;
+            border: 1px solid #e9ecef;
+            border-radius: 6px;
+            padding: 8px 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            position: relative;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-width: 120px;
+        }
+        
+        .tag-card:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            border-color: #007bff;
+        }
+        
+        .tag-info {
+            flex-grow: 1;
+            min-width: 0;
+        }
+        
+        .tag-name {
+            font-weight: 600;
+            font-size: 13px;
+            color: #495057;
+            margin: 0 0 2px 0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .prompt-count {
+            font-size: 11px;
+            color: #6c757d;
+            margin: 0;
+        }
+        
+        .delete-btn {
+            background: none;
+            border: none;
+            color: #dc3545;
+            font-size: 12px;
+            padding: 4px;
+            border-radius: 3px;
+            transition: all 0.2s ease;
+            opacity: 0.7;
+            flex-shrink: 0;
+            margin-left: 8px;
+        }
+        
+        .delete-btn:hover {
+            background-color: #f8d7da;
+            opacity: 1;
+            transform: scale(1.1);
+        }
+        
+        .tags-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 8px;
+            padding: 20px;
+        }
+        
+        .container-header {
+            text-align: center;
+            padding: 30px 20px 10px;
+        }
+        
+        .container-header h2 {
+            color: #495057;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        .container-header p {
+            color: #6c757d;
+            font-size: 16px;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .tags-grid {
+                grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+                gap: 6px;
+                padding: 15px;
+            }
+            
+            .tag-card {
+                height: 40px;
+                padding: 6px 10px;
+                min-width: 100px;
+            }
+            
+            .tag-name {
+                font-size: 12px;
+            }
+            
+            .prompt-count {
+                font-size: 10px;
+            }
+        }

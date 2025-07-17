@@ -1,0 +1,116 @@
+{% extends 'prompts/base.html' %}
+
+{% block title %}Dashboard | AI Prompt Manager{% endblock %}
+
+{% block content %}
+        <!-- Dashboard Section "page-header"-->
+        <div id="dashboard-section" class="content-section active fade-in">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h1 class="fs-2 mb-1">Welcome back, {{user.username}} 👋</h1>
+                    <p class="lead">Ready to create amazing AI prompts?</p>
+                </div>
+            </div>
+
+
+            <!-- Stats Cards -->
+            <div class="row mb-4">
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="stat-card">
+                        <i class="bi bi-chat-square-text"></i>
+                        <h3>{{total_prompts}}</h3>
+                        <p>Total Prompts</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="stat-card">
+                        <i class="bi bi-tags"></i>
+                        <h3>{{total_categories}}</h3>
+                        <p>Categories</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="stat-card">
+                        <i class="bi bi-bookmark"></i>
+                        <h3>{{total_tags}}</h3>
+                        <p>Active Tags</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="stat-card">
+                        <i class="bi bi-heart"></i>
+                        <h3>{{total_favorites}}</h3>
+                        <p>Favorites</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <!-- Recent Activity -->
+                <div class="col-lg-8 mb-4">
+                    <div class="prompt-card">
+                        <div class="card-header" style="background: transparent; border: none; padding: 24px 24px 0;">
+                            <h5 class="mb-0" style="font-weight: 600; color: var(--coursera-text);">Recent Activity</h5>
+                        </div>
+                        <div class="card-body" style="padding: 24px;">
+                            <div class="recent-item">
+                                <div class="recent-item-icon">
+                                    <i class="bi bi-plus-circle"></i>
+                                </div>
+                                <div>
+                                    <h6 class="mb-1" style="font-weight: 600;">Content Marketing Strategy</h6>
+                                    <p class="text-muted small mb-0">Created 2 hours ago • Marketing</p>
+                                </div>
+                            </div>
+                            <div class="recent-item">
+                                <div class="recent-item-icon">
+                                    <i class="bi bi-pencil-square"></i>
+                                </div>
+                                <div>
+                                    <h6 class="mb-1" style="font-weight: 600;">Code Review Assistant</h6>
+                                    <p class="text-muted small mb-0">Updated 1 day ago • Development</p>
+                                </div>
+                            </div>
+                            <div class="recent-item">
+                                <div class="recent-item-icon">
+                                    <i class="bi bi-heart-fill"></i>
+                                </div>
+                                <div>
+                                    <h6 class="mb-1" style="font-weight: 600;">Creative Story Generator</h6>
+                                    <p class="text-muted small mb-0">Added to favorites • Writing</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Stats -->
+                <div class="col-lg-4 mb-4">
+                    <div class="prompt-card">
+                        <div class="card-header" style="background: transparent; border: none; padding: 24px 24px 0;">
+                            <h5 class="mb-0" style="font-weight: 600; color: var(--coursera-text);">Quick Actions</h5>
+                        </div>
+                        <div class="card-body" style="padding: 24px;">
+                            <div class="d-grid gap-3">
+                                <a href="{% url 'create_prompt' %}" class="btn btn-primary">
+                                    <i class="bi bi-plus-circle me-2"></i>Create New Prompt
+                                </a>
+
+                                <a href="{% url 'categories' %}" class="btn btn-outline-primary">
+                                    <i class="bi bi-tags me-2"></i>Browse Categories
+                                </a>
+
+                                <a href="{% url 'favorites' %}" class="btn btn-outline-primary">
+                                    <i class="bi bi-heart me-2"></i>View Favorites
+                                </a>
+
+                                <a href="{% url 'export_pdf' %}" class="btn btn-outline-primary">
+                                    <i class="bi bi-download me-2"></i>Export Data
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+{% endblock %}

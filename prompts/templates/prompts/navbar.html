@@ -1,0 +1,55 @@
+
+<!-- Top Navigation -->
+    <nav class="navbar navbar-expand-lg top-navbar">
+        <div class="container-fluid">
+            <!-- Mobile Menu Toggle -->
+            <button class="btn d-lg-none me-3" type="button" onclick="toggleSidebar()">
+                <i class="bi bi-list" style="color: var(--coursera-text-light);"></i>
+            </button>
+            
+            <!-- Logo -->
+            <a class="navbar-brand logo" href="{% url 'dashboard' %}" onclick="showSection('dashboard')">
+                <i class="bi bi-lightning-charge me-2"></i>
+                AI Prompt Manager
+            </a>
+
+            <div id="copy-toast" class="position-fixed bottom-0 end-0 p-3" style="z-index: 9999; display: none;">
+                <div class="toast align-items-center text-white bg-success border-0 show">
+                    <div class="d-flex">
+                    <div class="toast-body">
+                        Copied to clipboard!
+                    </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="navbar-nav ms-auto d-flex flex-row align-items-center">
+                <!-- Theme Toggle -->
+
+                <button class="btn btn-outline-primary rounded-pill px-2 py-1 me-2" onclick="toggleTheme()">
+                <i class="bi bi-moon" id="themeIcon"></i>
+                </button>
+
+                <!-- Profile Dropdown -->
+                <div class="dropdown">
+                    <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" style="color: var(--coursera-text-light);">
+                        <i class="bi bi-person-circle me-2"></i>
+                        {{user.username}}
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><a class="dropdown-item" href="{% url 'profile' %}" >
+                            <i class="bi bi-person me-2"></i>My Profile
+                        </a></li>
+                        <li><a class="dropdown-item" href="#">
+                            <i class="bi bi-gear me-2"></i>Settings
+                        </a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item" href="#">
+                            <i class="bi bi-box-arrow-right me-2"></i>Sign Out
+                        </a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </nav>

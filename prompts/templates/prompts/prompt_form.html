@@ -1,0 +1,84 @@
+{% extends 'prompts/base.html' %}
+{% block title %}{{ prompt.title|default:"Create Prompt" }}{% endblock %}
+
+{% block content %}
+<div class="create-prompt-modal" id="createPromptModal" tabindex="-1">
+  <div class="modal-header">
+    <h2 class="modal-title">{{ prompt.title|default:"Create New Prompt" }}</h2>
+    <button type="button" class="close-btn" onclick="window.history.back()">&times;</button>
+  </div>
+
+  <form method="post" action="{% if prompt %}{% url 'edit_prompt' prompt.id %}{% else %}{% url 'create_prompt' %}{% endif %}">
+    {% csrf_token %}
+
+    <div class="modal-body">
+      <div class="form-group">
+        <label for="title" class="form-label">{{ form.title.label_tag }}</label>
+        <input type="text" class="form-control" id="title" name="title"
+          placeholder="Enter a descriptive title for your prompt" value="{{ prompt.title|default:'' }}" required>
+      </div>
+
+      <div class="form-group">
+        <label for="description" class="form-label">{{ form.description.label_tag }}</label>
+        <textarea class="form-control" id="description" name="description" rows="2"
+          placeholder="Brief description of what this prompt does">{{ prompt.description|default:'' }}</textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="prompt_text" class="form-label">{{ form.prompt_text.label_tag }}</label>
+        <textarea class="form-control" id="prompt_text" name="prompt_text" rows="3"
+          placeholder="Enter your prompt content here..." required>{{ prompt.prompt_text|default:'' }}</textarea>
+      </div>
+
+      <div class="form-check mt-3">
+        <input class="form-check-input" type="checkbox" id="favorite" name="favorite" value="1"
+        {% if prompt.favorite %}checked{% endif %}>
+        <label class="form-check-label" for="favorite">Mark as favorite</label>
+      </div>
+
+      <div class="row g-3">
+        <div class="row g-3">
+        <div class="col-md-6">
+          <div class="form-group">
+            <label for="id_category" class="form-label">{{ form.category.label_tag }}</label>
+            {{ form.category }}
+            {% if form.category.errors %}
+              <div class="text-danger">{{ form.category.errors }}</div>
+            {% endif %}
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="form-group" >
+            <label for="id_tags" class="form-label">{{ form.tags.label_tag }}</label>
+            {{ form.tags }}
+            {% if form.tags.errors %}
+              <div class="text-danger">{{ form.tags.errors }}</div>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-outline-primary me-2" data-bs-dismiss="modal" onclick="window.history.back()">Go Back</button>
+        <button type="submit" class="btn btn-primary me-2 ">
+            <i class="bi bi-check-circle me-2"></i>Submit
+        </button>
+  </form>
+</div>
+
+{% endblock %}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
